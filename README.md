@@ -1,61 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+**📰 Projeto de Teste – Página de Notícias**
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**📌 Sobre o Projeto**
 
-## About Laravel
+Este projeto foi desenvolvido como parte de um teste prático, utilizando Laravel para implementar uma página de notícias dinâmica.
+O objetivo foi criar uma aplicação que exiba a notícia mais recente em destaque e apresente uma listagem paginada das demais notícias, seguindo boas práticas de desenvolvimento.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**⚙️ Requisitos Básicos**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Para executar o projeto corretamente, é necessário ter instalado:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+PHP 8.3 (com extensões comuns habilitadas: pdo-mysql, mbstring, openssl, tokenizer, xml, ctype, json, curl)
 
-## Learning Laravel
+Composer (gerenciador de dependências do PHP)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+MySQL 8+ (ou compatível)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Servidor local (ex.: Laragon, XAMPP, WAMP ou MAMP)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Passos para Instalação**
 
-## Laravel Sponsors
+Clonar o repositório
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+git clone https://github.com/GRodriguesds/zaite-laravel.git
+cd zaite-laravel
 
-### Premium Partners
+- Instalar as dependências
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+composer install
+npm install && npm run dev
 
-## Contributing
+- Configurar o ambiente
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Copiar o arquivo .env.example para .env
 
-## Code of Conduct
+- Ajustar as credenciais do banco de dados
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+DB_DATABASE = noticias_db
+DB_USERNAME = root 
+DB_PASSWORD = ""
 
-## Security Vulnerabilities
+- Rodar as migrations
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+php artisan migrate
 
-## License
+- Iniciar o servidor
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+php artisan serve
+
+
+**Acesse no navegador:**
+http://localhost:8000/noticias
+
+
+**Estrutura Implementada**
+
+Controller: NoticiaController para gerenciar listagem e exibição das notícias;
+Model: Noticia representando a entidade no banco de dados;
+Views (Blade): Templates para exibir a listagem e página de notícia;
+Migrations: 2025_09_08_200051_create_noticias_table.php (essencial para o projeto);
+
+Outras migrations (users, cache, jobs) são padrão do Laravel, não sendo utilizadas diretamente aqui, mas podem ser mantidas sem problemas;
+
+index → Página inicial com listagem paginada das notícias;
+show → Página de exibição da notícia em destaque e demais relacionadas;
+Banco de Dados: Tabela noticias criada via migration;
+Front-end: Utilização de Blade Templates com layout organizado;
+
+**Como Testar**
+
+Acesse a página inicial para visualizar todas as notícias paginadas;
+Clique em “Ver notícia” para abrir a página individual de cada notícia;
+As notícias são carregadas do banco de dados MySQL configurado localmente;
+
+**Informações Adicionais**
+
+Projeto rodando em ambiente Laragon local;
+Criada uma nova página inicial (index) antes da visualização da notícia aberta;
+Todo o fluxo de migrations, controllers, rotas, validações e blades foi implementado seguindo as boas práticas do Laravel.
+
+
+**Autor: Gabriel Rodrigues**
